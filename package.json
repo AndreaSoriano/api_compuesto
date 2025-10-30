@@ -1,0 +1,13 @@
+{
+  "name": "prueba",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "migrate": "node ./scripts/migrate-and-seed.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.0.0",
+    "module-alias": "^2.2.3",
+    "mysql2": "^3.2.0"
+  }
+}

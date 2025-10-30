@@ -1,0 +1,22 @@
+service: order-orchestrator
+frameworkVersion: "4"
+
+provider:
+  name: aws
+  runtime: nodejs18.x
+  region: us-east-1
+  environment:
+    CUSTOMERS_URL: https://customers-service.com
+    ORDERS_URL: https://orders-service.com
+    SERVICE_TOKEN: secure-token
+
+functions:
+  createAndConfirmOrder:
+    handler: handler.orchestrate
+    events:
+      - http:
+          path: /orchestrator/create-and-confirm-order
+          method: post
+
+plugins:
+  - serverless-offline
